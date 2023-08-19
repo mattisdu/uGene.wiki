@@ -13,9 +13,9 @@ Download form [[https://github.com/Mattisudu/uGene/%7Cgithub/uGene| uGene Downlo
 Extract these file into the installation location.
 #### Installation with Pip
 To install uGene, first, open the 'packages.txt' file and install all the necessary Python libraries or use the the following command to install pip requirements file:
-<code>
-pip install -r requirements.txt
-</code>
+
+`pip install -r requirements.txt`
+
 Once all the packages are successfully installed, run the 'uGeneGUI.py' file using Python:
 <code>
 python3 uGeneGUI.py
