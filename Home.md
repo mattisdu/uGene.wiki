@@ -64,28 +64,31 @@ It is possible to display information about genes in the sidebar. For this purpo
 
 ##### Download
 In the last tab, the results can be downloaded. You can either download the groups created based on the clusters or the entire profile. For both options, there is a general download in CSV format or specifically formatted files for PhyloProfile. These files can be used to achieve the same profile representation as in the Integrated PhyloProfile tab. Furthermore, there are additional settings for downloading the profile. These settings are identical to the additional display options in the PhyloProfile tab.
-^Download Option^ Description |
-^origin| The profile is downloaded in the original sorting order of the genes. If a .cluster.csv file has been loaded that no longer reflects the original order of your profile, this option will not be correct.|
-^1d_order| The genes in the profile are arranged based on the one-dimensional sorting of uMap. This has the advantage that marked groups are displayed as separate blocks.|
-^group_based| A profile with the original sorting order of the genes is returned, but the genes from the groups are appended to the profile at the bottom to view the entire group as a whole.|
-^1d_group_based| The genes in the profile are sorted based on the one-dimensional uMap sorting, and genes from the groups are appended to the profile at the bottom.
+|Download Option|Description |
+|-------------|---------------------------------------------------|
+|origin| The profile is downloaded in the original sorting order of the genes. If a .cluster.csv file has been loaded that no longer reflects the original order of your profile, this option will not be correct.|
+|1d_order| The genes in the profile are arranged based on the one-dimensional sorting of uMap. This has the advantage that marked groups are displayed as separate blocks.|
+|group_based| A profile with the original sorting order of the genes is returned, but the genes from the groups are appended to the profile at the bottom to view the entire group as a whole.|
+|1d_group_based| The genes in the profile are sorted based on the one-dimensional uMap sorting, and genes from the groups are appended to the profile at the bottom.
 
 #### 2. uGeneCore.py
 The uGeneCore.py is the heart of the tool and is also fully controlled by command line inputs. It gets a CSV-File and produces a cluster.csv file, which contains additional columns with cluster results. Cluster result columns are named by their job name. The following arguments are usable with main.py.
-^ Argument^ Optional^ Format^ Value example^ Explanation|
-^--help, -h|no|void||Show a small help.|
-^ --file, -f| no | String | test.csv |Filename with path to a .csv file of data|
-^ --tasks, -t | no | List | [{'x_axis':'geneID', 'y_axis':'ncbiID', 'values':'FAS_F','jobs':'tax'}] | Main task is a list with containing tasks. One task has to be a dictionary within specific parameters. Read below how to write one task. |
+|Argument| Optional| Format| Value example| Explanation|
+|-----------|-------|---------|---------------------|----------------------------------------------|
+|--help, -h|no|void||Show a small help.|
+| --file, -f| no | String | test.csv |Filename with path to a .csv file of data|
+| --tasks, -t | no | List | [{'x_axis':'geneID', 'y_axis':'ncbiID', 'values':'FAS_F','jobs':'tax'}] | Main task is a list with containing tasks. One task has to be a dictionary within specific parameters. Read below how to write one task. |
 How to write a task.
 Remember, one task has to be a dictionary and can hold serval cluster jobs. To cluster the molten dataset, it needs to get pivoted for technical reasons. Therefore an x_axis and a y_axis must be chosen, as well as the values to calculate a data matrix. All containing cluster jobs get calculated based on this matrix. One task has to hold at least one job.  All these parameters x_axis, y_axis, values and jobs have to be defined. It is allowed to put just a string or a list of strings in each of these parameters. 
 How to write a Job
 One Job is a dictionary with serval options on how the uMap clustering has been calculated. A job produces depending on the number of n_components new columns in the resulting data frame. Not all parameters have to be defined, but keep in mind that an undefined parameter always gets replaced by standard parameters. A list with the most common parameter follows, but there are still a lot more on https://umap-learn.readthedocs.io/en/latest/.
-^ Parameter^ Standard value ^Explanations|
-^ job_name | unnamedJob | Names the column in the resulting data frame. Names will contain a tail like 2D_x related to the dimension kind of information|
-^ n_components| 1 | Set how many dimensions the resulting cluster should have. |
-^ n_neighbors | 15 |Size of training sets, effects local vs global structure research.|
-^ min_dist | 0.1 |Means the minimal distance to points possibly can be close to together. |
-^ metric | Euclidean |Describes the method of how the distance of two points will be calculated.|
+| Parameter| Standard value |Explanations|
+|------------|----------------|-----------------------------------------|
+| job_name | unnamedJob | Names the column in the resulting data frame. Names will contain a tail like 2D_x related to the dimension kind of information|
+| n_components| 1 | Set how many dimensions the resulting cluster should have. |
+| n_neighbors | 15 |Size of training sets, effects local vs global structure research.|
+| min_dist | 0.1 |Means the minimal distance to points possibly can be close to together. |
+| metric | Euclidean |Describes the method of how the distance of two points will be calculated.|
 ### Data mining with the uGene pipeline
 We have adopted a completely new approach by utilizing the uMap dimension reduction technique for genetic profiles, and it is crucial to demonstrate its effectiveness. In addition to the development of uGene, we have undertaken a data mining project focused on identifying certain genes that are lost in rodents (LROD). Information regarding the genes of interest can be found [[http://core.izn-ffm.intern/wiki/doku.php?id=felixl:lncortho#short_non-coding_rnas_mirnas| here]]. You can find details about the investigations and outcomes of using uGene with this dataset [[http://core.izn-ffm.intern/wiki/doku.php?id=mattis:ugene:lrod-project | here ]].
 In this project, we successfully clustered a dataset consisting of 17056 genes and 169 taxa efficiently. Furthermore, we were able to confirm a predefined group with a loss in rodents. Additionally, this group was expanded by 172 genes. The Lost in Rodents project (LROD-Project) demonstrated the versatile application of the uGene software in the context of phylogenetic profiles.
@@ -128,11 +131,8 @@ The Python package tkinter is used for the file dialog, which behaves differentl
 ### Outcome and Summary
 Finally, it can be summarized that uGene is a tool that is supportive in the analysis of phylogenetics. It provides the possibility to display phylogenetic relationships of genes in clusters. We were able to show evidence that suggests the displayed information has biological relevance and is not due to random arrangements. Additionally, through the LROD project, we demonstrated the versatile applications of uGene. A group of genes exhibiting a specific signal was examined, confirming the group and suggesting an addition to it. The GOGO project further demonstrated that the clusters generated by uGene have biological significance. It was shown that genes clustered together also have a correlation in terms of biological processes, and this correlation is significant. However, it should be noted that a susceptibility to artifacts in the data cannot be ruled out, which is why strong signals in the clusters need to be scrutinized. Extra caution is required when there is a particularly ambiguous presence/absence pattern of a gene and its orthologs. uGene cannot replace a thorough analysis of the genes but is very useful for quickly understanding the available data and identifying genes with interesting phylogenetic properties.    
 ### Useful Links
-  * Get uGene from git:[[https://github.com/Mattisudu/uGene/ | uGene]]
-  * PhyloProfile external GitHub resource:[[https://github.com/BIONF/PhyloProfile | PhyloProfile]]
-  * PhyloProfile intern wiki page:[[http://core.izn-ffm.intern/wiki/doku.php?id=phyloprofile | PhyloProfile]] 
-  * uMap learn wiki:[[https://umap-learn.readthedocs.io/en/latest/ | uMap]]
-  * Example Data mining Project with uGene: [[http://core.izn-ffm.intern/wiki/doku.php?id=mattis:ugene:lrod-project | LROD-Project]]
-  * Nature article about GOGO: [[https://www.nature.com/articles/s41598-018-33219-y | GOGO]]
-  * GOGO by Chenguang Zhao is available on GitHub:[[https://github.com/zwang-bioinformatics/GOGO | GOGO-Tool]]
-  * Use GO-Term for uGene results: [[http://core.izn-ffm.intern/wiki/doku.php?id=mattis:ugene:gogo-benchmark | GOGO-Benchmark]]
+- [uGene](https://github.com/Mattisdu/uGene/)
+- [PhyloProfile external GitHub resource](https://github.com/BIONF/PhyloProfile)
+- [PhyloProfile intern wiki page](http://core.izn-ffm.intern/wiki/doku.php?id=phyloprofile)
+- [uMap learn wiki](https://umap-learn.readthedocs.io/en/latest/)
+- [Example Data mining Project with uGene](http://core.izn-ffm.intern/wiki/doku.php?id=mattis:ugene:lrod-project)
