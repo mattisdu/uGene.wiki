@@ -78,6 +78,7 @@ The uGeneCore.py is the heart of the tool and is also fully controlled by comman
 |--help, -h|no|void||Show a small help.|
 | --file, -f| no | String | test.csv |Filename with path to a .csv file of data|
 | --tasks, -t | no | List | [{'x_axis':'geneID', 'y_axis':'ncbiID', 'values':'FAS_F','jobs':'tax'}] | Main task is a list with containing tasks. One task has to be a dictionary within specific parameters. Read below how to write one task. |
+
 How to write a task.
 Remember, one task has to be a dictionary and can hold serval cluster jobs. To cluster the molten dataset, it needs to get pivoted for technical reasons. Therefore an x_axis and a y_axis must be chosen, as well as the values to calculate a data matrix. All containing cluster jobs get calculated based on this matrix. One task has to hold at least one job.  All these parameters x_axis, y_axis, values and jobs have to be defined. It is allowed to put just a string or a list of strings in each of these parameters. 
 How to write a Job
