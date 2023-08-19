@@ -121,6 +121,7 @@ The root of the problem is that the dialog box erroneously opened in the backgro
 The Python package tkinter is used for the file dialog, which behaves differently depending on the operating system. The behavior on different operating systems should be compiled in this list. If your operating system is not listed or the reaction differs from the property listed below, please add your experience to improve the software.
 
 |Operating System|Error Occurs| Optional Description|
+|---------------|-----|------------------|
 | Windows 10 Home x64| Yes | |
 | Debian GNU/Linux 11| No | |
 
